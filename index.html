@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! ✨ A Special Wish For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Pacifico&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="party">
+  <!-- Background floating elements and canvas -->
+  <canvas id="confetti-canvas"></canvas>
+  <div id="balloon-container" aria-hidden="true"></div>
+
+  <!-- Music Controls & Top Action Bar -->
+  <header class="top-nav">
+    <div class="brand-badge">🎂 Birthday Celebration</div>
+    <div class="nav-actions">
+      <button id="sound-btn" class="nav-btn" title="Toggle Happy Birthday Music">
+        <span class="icon">🎵</span> <span id="sound-label">Play Music</span>
+      </button>
+      
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+    
+    <!-- PHASE 1: The Surprise Box (Pre-Reveal) -->
+    <section id="gift-phase" class="phase-section active">
+      <div class="intro-card">
+        <div class="sparkle-tag">🎁 A Surprise Delivery For You</div>
+        <h1 class="intro-title">A Special  Surprise For You </h1>
+        <p class="intro-subtitle">Turn up your volume and tap the gift box to open.</p>
+        
+        <div class="gift-box-wrapper" id="gift-box" role="button" tabindex="0" aria-label="Open Birthday Gift">
+          <div class="box-lid">
+            <div class="box-bow"></div>
+            <div class="box-ribbon-horizontal"></div>
+          </div>
+          <div class="box-body">
+            <div class="box-ribbon-vertical"></div>
+            <div class="box-glow"></div>
+            <div class="box-tag">Tap to Open 🎈</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2: The Main Celebration Screen (Revealed) -->
+    <section id="celebration-phase" class="phase-section hidden">
+      <!-- Big Greeting Header -->
+      <div class="greeting-banner">
+        <div class="badge-pill" id="display-age-pill">🎉 Today is YOUR special day!</div>
+        <h1 class="celebrant-title">
+          <span class="pre-text">Happy Birthday,</span>
+          <span class="name-highlight" id="display-name">Anamika</span>!
+        </h1>
+        <p class="celebrant-tagline" id="display-tagline">May your day be filled with endless joy, laughter, and sweet surprises!</p>
+      </div>
+
+      <!-- Centerpiece: Interactive Cake with Blowable Candles -->
+      <div class="cake-stage">
+        <div class="cake-instruction" id="cake-instruction">
+          <span class="pulse-icon">🕯️</span> Click the candles or tap the button to blow them out & make a wish!
+        </div>
+
+        <div class="cake-container" id="cake" role="button" tabindex="0" aria-label="Birthday cake with candles">
+          <!-- Candles Layer -->
+          <div class="candles-rack" id="candles-rack">
+            <div class="candle" data-index="0">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle" data-index="1">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle" data-index="2">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="candle-stick"></div>
+            </div>
+          </div>
+
+          <!-- Cake Layers -->
+          <div class="cake-tier top-tier">
+            <div class="frosting-drips"></div>
+            <div class="sprinkles"></div>
+          </div>
+          <div class="cake-tier middle-tier">
+            <div class="frosting-stripes"></div>
+            <div class="frosting-drips"></div>
+          </div>
+          <div class="cake-tier bottom-tier">
+            <div class="cake-decorations"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="cake-controls">
+          <button id="blow-candles-btn" class="action-btn blow-btn">
+            💨 Blow Out Candles
+          </button>
+          <button id="relight-candles-btn" class="action-btn outline-btn hidden">
+            ✨ Relight Candles
+          </button>
+        </div>
+      </div>
+
+      <!-- Personalized Greeting Card & Photo Frame -->
+      <div class="wish-card-container">
+        <div class="wish-card">
+          <div class="card-pin">📌</div>
+          
+          <div class="card-inner-grid">
+            <!-- Photo Slideshow Column -->
+            <div class="card-media-col" id="card-media-wrapper">
+              <div class="photo-frame">
+                <div class="frame-tape"></div>
+                
+                <div class="slideshow-container" id="photo-slideshow">
+                  <!-- 5 Slides -->
+                  <div class="slide active">
+                    <img src="images/photos1.png" alt="Birthday Celebration 1" referrerpolicy="no-referrer">
+                  </div>
+                  <div class="slide">
+                    <img src="images/photos2.png" alt="Birthday Celebration 2">
+                  </div>
+                  <div class="slide">
+                    <img src="images/photos3.png" alt="Birthday Celebration 3">
+                  </div>
+                  <div class="slide">
+                    <img src="images/photos4.png" alt="Birthday Celebration 4">
+                  </div>
+                  <div class="slide">
+                    <img src="images/photos5.png" alt="Birthday Celebration 5">
+                  </div>
+
+                  <!-- Navigation arrows -->
+                  <button class="slide-nav-btn prev-btn" id="prev-slide-btn" aria-label="Previous Photo">&#10094;</button>
+                  <button class="slide-nav-btn next-btn" id="next-slide-btn" aria-label="Next Photo">&#10095;</button>
+
+                  <!-- Slide counter badge -->
+                  <div class="slide-counter" id="slide-counter">1 / 5</div>
+                </div>
+
+                <!-- Slide indicator dots -->
+                <div class="slide-dots" id="slide-dots">
+                  <span class="dot active" data-index="0"></span>
+                  <span class="dot" data-index="1"></span>
+                  <span class="dot" data-index="2"></span>
+                  <span class="dot" data-index="3"></span>
+                  <span class="dot" data-index="4"></span>
+                </div>
+
+                <div class="photo-caption" id="display-photo-caption">Cherished moments ✨</div>
+              </div>
+            </div>
+
+            <!-- Message Text Column -->
+            <div class="card-text-col">
+              <h2 class="card-greeting-heading" id="display-card-title">Dear Anamika,</h2>
+              <div class="card-body-text" id="display-message">
+             
+              Many many happy returns of the day 🥳🎂
+
+        Tum jio hazaaro saal aur karte raho pagalpanti, yeh meri hai Arju 😂❤️
+
+        Aur acha teacher bano, bachhon ko padne ka motivation dena  aur khud sara din reels scroll krte rehna😂. 
+
+        Bhagwan tumhari life mein dher saari khushiyan laaye, bas mujhe reels bhejna, meri reels pe react karna aur meri status/story like karna kabhi mat bhoolna. 😂❤️
+              Happy Birthday to you 🎉🎈
+              </div>
+              <div class="card-signature">
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
